@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FlipPlay — Discover your next story</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="logo">F</span> FlipPlay</a>
+  <nav id="main-nav" class="nav"><button class="nav-link active" data-view="catalog">Explore</button><button class="nav-link" data-view="collection" id="collection-link" hidden>My Collection</button><button class="nav-link" data-view="studio" id="studio-link" hidden>Creator Studio</button></nav>
+  <div class="account" id="account-area"><button class="btn btn-outline" id="open-login">Log in</button><button class="btn btn-primary" id="open-register">Sign up</button></div>
+</header>
+<main class="shell">
+  <section id="catalog-view" class="view">
+    <div class="hero"><div><span class="kicker">YOUR NEXT FAVORITE STORY STARTS HERE</span><h1>Stories worth<br><em>getting lost in.</em></h1><p>Discover anime, drama, manga, and light novels in one place.</p></div><div class="hero-art"><span>FLIP<br>THE<br>PAGE.</span></div></div>
+    <div class="section-head"><div><span class="kicker">THE LIBRARY</span><h2>Explore collection</h2></div><div class="filters"><input id="search-input" placeholder="Search titles…" aria-label="Search titles"><select id="type-filter"><option value="">All types</option><option>Anime</option><option>Drama</option><option>Manga</option><option>Light Novel</option></select><button class="btn btn-outline" id="search-button">Search</button></div></div>
+    <div id="catalog-status" class="status" aria-live="polite">Loading titles…</div><div id="media-grid" class="media-grid"></div>
+    <div class="pager"><button class="btn btn-outline" id="prev-page" disabled>Previous</button><span id="page-label">Page 1</span><button class="btn btn-outline" id="next-page" disabled>Next</button></div>
+  </section>
+  <section id="collection-view" class="view" hidden><div class="section-head"><div><span class="kicker">YOUR SAVED STORIES</span><h2>My Collection</h2></div></div><div id="collection-status" class="status"></div><div id="collection-grid" class="media-grid"></div></section>
+  <section id="studio-view" class="view" hidden><div class="section-head"><div><span class="kicker">CREATOR WORKSPACE</span><h2>Creator Studio</h2></div></div>
+    <div class="studio-layout"><form id="media-form" class="panel form-panel" novalidate><h3 id="form-title">Publish new content</h3><input type="hidden" id="edit-id">
+      <label>Title *<input name="title" id="media-title" required maxlength="255"></label><small class="field-error" id="err-title"></small>
+      <label>Type *<select name="type" id="media-type" required><option value="">Choose type</option><option>Anime</option><option>Drama</option><option>Manga</option><option>Light Novel</option></select></label><small class="field-error" id="err-type"></small>
+      <label>Genre<input name="genre" id="media-genre" maxlength="100"></label><small class="field-error" id="err-genre"></small>
+      <label>Release year<input name="release_year" id="media-year" type="number" min="1900" max="2100"></label><small class="field-error" id="err-release_year"></small>
+      <label>Description<textarea name="description" id="media-description" rows="4"></textarea></label><small class="field-error" id="err-description"></small>
+      <label>Cover image <span class="muted">(required for new content)</span><input name="cover" id="media-cover" type="file" accept="image/jpeg,image/png,image/webp"></label><small class="field-error" id="err-cover"></small><img id="cover-preview" class="preview" alt="Cover preview" hidden>
+      <div class="form-actions"><button class="btn btn-primary" id="save-media" type="submit">Publish</button><button class="btn btn-outline" id="cancel-edit" type="button" hidden>Cancel edit</button></div><p id="studio-message" class="status" aria-live="polite"></p>
+    </form><div><div class="panel"><h3>Your published content</h3><p class="muted">Edit or remove content from the public catalog.</p><div id="studio-status" class="status"></div><div id="studio-list" class="studio-list"></div></div></div></div>
+  </section>
+</main>
+<footer>FLIPPLAY · Discover, collect, and share stories.</footer>
+<div class="modal-backdrop" id="auth-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-heading"><button class="modal-close" id="close-auth" aria-label="Close">×</button><span class="kicker">WELCOME TO FLIPPLAY</span><h2 id="auth-heading">Log in</h2><p id="auth-caption" class="muted">Continue exploring your next story.</p>
+<form id="auth-form" novalidate><div id="register-name-wrap" hidden><label>Name<input id="auth-name" name="name" autocomplete="name"></label><small class="field-error" id="err-name"></small></div><label>Email<input id="auth-email" name="email" type="email" required autocomplete="email"></label><small class="field-error" id="err-email"></small><label>Password<input id="auth-password" name="password" type="password" required autocomplete="current-password"></label><small class="field-error" id="err-password"></small><div id="confirm-wrap" hidden><label>Confirm password<input id="auth-confirm" name="password_confirmation" type="password" autocomplete="new-password"></label></div><button class="btn btn-primary full" id="auth-submit" type="submit">Log in</button><p id="auth-message" class="status" aria-live="polite"></p></form><p class="switch-auth" id="switch-auth">New here? <button type="button" id="switch-auth-button">Create an account</button></p></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
